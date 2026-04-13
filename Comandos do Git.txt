@@ -1,0 +1,134 @@
+Comandos do Git:
+
+# Inicializar um novo repositório Git
+git init
+
+# Adicionar arquivos ao índice
+git add .
+
+# Criar um commit com uma mensagem descritiva
+git commit -m "Iniciar projeto com estrutura básica"
+
+# Criar uma nova branch para uma funcionalidade
+git checkout -b nova-funcionalidade
+
+# Mesclar a branch de funcionalidade na branch principal
+git checkout main
+git merge nova-funcionalidade
+    
+De olho no Erro:
+Exemplo:
+# Trabalhando em um diretório sem inicializar o Git
+cd meu-projeto
+# Nenhum repositório Git inicializado
+    
+Correção:
+# Inicializar o repositório Git
+cd meu-projeto
+git init
+    
+Passo 1: Navegue até o diretório do seu projeto.
+Passo 2: Execute o comando git init para inicializar o repositório Git.
+
+Não adicionar arquivos ao staging antes de commitar.
+Descrição: Esquecer de usar o comando git add antes de git commit resulta em commits vazios ou incompletos.
+Tipo de Erro: Erro de fluxo de trabalho.
+Exemplo:
+# Cometer sem adicionar arquivos
+git commit -m "Adicionar novos recursos"
+    
+Correção:
+# Adicionar arquivos ao staging antes de commitar
+git add .
+git commit -m "Adicionar novos recursos"
+    
+Passo 1: Use git add . para adicionar todos os arquivos modificados ao staging.
+Passo 2: Execute git commit -m "mensagem" para criar o commit.
+
+
+03
+Confundir repositórios locais e remotos.
+Descrição: Iniciantes podem confundir operações que devem ser feitas localmente com aquelas que devem ser feitas no repositório remoto, como git push e git pull.
+Tipo de Erro: Erro de compreensão.
+Exemplo:
+# Tentativa de puxar mudanças sem um repositório remoto configurado
+git pull
+    
+Correção:
+# Configurar o repositório remoto antes de puxar mudanças
+git remote add origin https://github.com/usuario/meu-repositorio.git
+git pull origin main
+    
+Passo 1: Configure o repositório remoto com git remote add origin URL.
+Passo 2: Use git pull origin branch para puxar mudanças do repositório remoto.
+
+04
+Ignorar conflitos de merge.
+Descrição: Ao tentar fazer merge de branches, conflitos podem ocorrer. Iniciantes podem ignorar ou não resolver corretamente esses conflitos, resultando em código quebrado.
+Tipo de Erro: Erro de integração.
+Exemplo:
+# Tentativa de merge que resulta em conflito
+git merge feature-branch
+# Conflito não resolvido
+    
+Correção:
+# Resolver conflitos manualmente nos arquivos afetados
+# Após resolver, marcar como resolvido
+git add arquivo-conflito
+git commit -m "Resolver conflitos de merge"
+
+Passo 1: Abra os arquivos com conflitos e edite manualmente para resolver os conflitos.
+Passo 2: Use git add arquivo para marcar os conflitos como resolvidos.
+Passo 3: Faça um commit para concluir o merge.
+
+05
+Cometer arquivos sensíveis no repositório.
+Descrição: Iniciantes podem acidentalmente adicionar arquivos sensíveis, como credenciais ou chaves de API, ao repositório, expondo informações confidenciais.
+Tipo de Erro: Erro de segurança.
+Exemplo:
+# Arquivo de configuração com credenciais
+git add config.json
+git commit -m "Adicionar configuração"
+    
+Correção:
+# Adicionar arquivos sensíveis ao .gitignore
+echo "config.json" >> .gitignore
+git rm --cached config.json
+git commit -m "Remover arquivo sensível"
+    
+Passo 1: Adicione arquivos sensíveis ao arquivo .gitignore para evitar que sejam adicionados ao repositório.
+Passo 2: Remova arquivos sensíveis já adicionados com git rm --cached arquivo.
+Passo 3: Faça um commit para aplicar as mudanças.
+
+Questionario:
+
+1- O que é controle de versão e por que é importante?
+Controle de versão é um sistema que registra alterações em um arquivo ou conjunto de arquivos ao longo do tempo, permitindo que você retorne a versões específicas mais tarde. É importante porque ajuda a gerenciar e acompanhar mudanças no código, facilita a colaboração entre desenvolvedores e protege contra a perda de dados.
+
+2- Qual é a diferença entre Git e GitHub?
+Git é um sistema de controle de versão distribuído que permite que desenvolvedores rastreiem mudanças no código-fonte durante o desenvolvimento de software. GitHub, por outro lado, é uma plataforma de hospedagem de código que usa o Git para gerenciar repositórios de código online, facilitando a colaboração e o compartilhamento de projetos.
+
+3- Como posso instalar e configurar o Git no meu sistema?
+Para instalar o Git, você pode baixar o instalador apropriado para o seu sistema operacional (Windows, macOS, Linux) a partir do site oficial do Git. Após a instalação, você pode configurar o Git usando comandos como `git config --global user.name "Seu Nome"` e `git config --global user.email "seuemail@exemplo.com"` para definir suas informações de usuário.
+
+4- Quais são os comandos básicos do Git que devo conhecer?
+Alguns comandos básicos do Git incluem `git init` para inicializar um repositório, `git clone` para clonar um repositório existente, `git status` para verificar o status dos arquivos, `git add` para adicionar mudanças ao índice, `git commit` para salvar mudanças no histórico do repositório, e `git log` para visualizar o histórico de commits.
+
+5- O que são branches e como eles são usados no Git?
+Branches são ramificações no repositório que permitem que desenvolvedores trabalhem em diferentes partes de um projeto simultaneamente. Cada branch pode ter seu próprio conjunto de mudanças, e as alterações podem ser mescladas de volta à branch principal quando estiverem prontas. Isso facilita o desenvolvimento paralelo e a experimentação sem afetar o código principal.
+
+6- Como funciona a integração do Git com o GitHub?
+A integração do Git com o GitHub permite que desenvolvedores sincronizem seus repositórios locais com repositórios remotos hospedados no GitHub. Isso é feito através de comandos como `git push` para enviar mudanças locais para o GitHub e `git pull` para trazer mudanças do GitHub para o repositório local. Essa integração facilita a colaboração e o compartilhamento de código.
+
+7- Qual é a diferença entre projetos open source e projetos privados?
+Projetos open source são aqueles cujo código-fonte está disponível publicamente e pode ser visualizado, modificado e distribuído por qualquer pessoa. Projetos privados, por outro lado, são restritos e geralmente acessíveis apenas a membros autorizados de uma equipe ou organização. A escolha entre open source e privado depende dos objetivos e necessidades do projeto.
+
+8- O que é um merge e como ele é realizado no Git?
+Um merge é o processo de integrar mudanças de uma branch para outra, geralmente da branch de desenvolvimento para a branch principal. No Git, isso é feito usando o comando `git merge`, que combina o histórico de commits de ambas as branches. Conflitos podem ocorrer se houver mudanças conflitantes, e eles devem ser resolvidos manualmente.
+
+9- Quais são as boas práticas para colaboração em projetos de software?
+Boas práticas para colaboração incluem a criação de branches específicas para cada tarefa, a realização de commits pequenos e específicos, a comunicação eficaz entre membros da equipe, e a revisão de código para garantir a qualidade. Além disso, é importante evitar a inclusão de arquivos sensíveis nos repositórios e seguir convenções de nomenclatura consistentes.
+
+10- Como posso aplicar os conhecimentos adquiridos sobre Git e GitHub?
+Você pode aplicar os conhecimentos adquiridos criando repositórios para seus próprios projetos, colaborando em projetos open source, ou contribuindo para repositórios de equipe. Praticar o uso de comandos do Git, gerenciar branches e resolver conflitos de merge são maneiras eficazes de solidificar seu entendimento e preparar-se para o mercado de trabalho. 
+    
